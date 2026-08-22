@@ -1,0 +1,6 @@
+- azure-cli
+- azure-dev
+- azure-function-runtime
+- lvlcn-t/azctx
+- nuget PsRule.Azure
+- powershell

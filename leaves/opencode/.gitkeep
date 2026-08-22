@@ -1,0 +1,5 @@
+- opencode
+- wakatime-cli
+- skill-validator
+- if work: .config/opencode -> gitlab-ee:red-october/agents
+- if private: .config/opencode -> github:lvlcn-t/agents
