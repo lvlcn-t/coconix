@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Global prepare-commit-msg hook.
+# Always append Signed-off-by trailer.
+
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="${2:-}"
+
+# Skip signoff for merges and squashes
+case "$COMMIT_SOURCE" in
+merge | squash) exit 0 ;;
+esac
+
+# Append Signed-off-by if not already present
+NAME=$(git config user.name)
+EMAIL=$(git config user.email)
+SOB="Signed-off-by: $NAME <$EMAIL>"
+grep -qF "$SOB" "$COMMIT_MSG_FILE" || printf '\n%s\n' "$SOB" >>"$COMMIT_MSG_FILE"
